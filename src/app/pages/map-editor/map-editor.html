@@ -1,0 +1,128 @@
+<div class="map-editor-page">
+  <div class="page-header">
+    <h2>Map Editor</h2>
+  </div>
+
+  @if (error()) {
+    <div class="error-message">{{ error() }}</div>
+  }
+
+  <div class="toolbar">
+    <div class="toolbar-section">
+      <label class="upload-btn">
+        <input type="file" accept="image/*" (change)="onFileSelected($event)" hidden />
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        Upload Map
+      </label>
+    </div>
+
+    @if (imageUrl()) {
+      <div class="toolbar-section">
+        <div class="draw-controls">
+          <button
+            class="tool-btn"
+            [class.active]="drawMode() === 'rectangle'"
+            (click)="setMode('rectangle')"
+            title="Draw rectangle (click and drag)"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+            </svg>
+            Rectangle
+          </button>
+          <button
+            class="tool-btn"
+            [class.active]="drawMode() === 'polygon'"
+            (click)="setMode('polygon')"
+            title="Draw polygon (click to add points, close to finish)"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 22 8.5 18 20 6 20 2 8.5"/>
+            </svg>
+            Polygon
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-section">
+        <input
+          type="text"
+          [ngModel]="shapeLabel()"
+          (ngModelChange)="shapeLabel.set($event)"
+          name="shapeLabel"
+          placeholder="Section label"
+          class="label-input"
+        />
+        <input
+          type="color"
+          [ngModel]="shapeColor()"
+          (ngModelChange)="shapeColor.set($event)"
+          name="shapeColor"
+          class="color-picker"
+          title="Shape color"
+        />
+      </div>
+
+      <div class="toolbar-section">
+        @if (selectedShapeId()) {
+          <button class="tool-btn danger" (click)="deleteSelectedShape()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+            Delete
+          </button>
+        }
+        <button class="tool-btn save" (click)="saveShapes()" [disabled]="saving()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+            <polyline points="17 21 17 13 7 13 7 21"/>
+            <polyline points="7 3 7 8 15 8"/>
+          </svg>
+          {{ saving() ? 'Saving...' : 'Save' }}
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="canvas-container">
+    @if (!imageUrl()) {
+      <div class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <p>Upload a map image to get started</p>
+      </div>
+    }
+    <canvas
+      #mapCanvas
+      [style.display]="imageUrl() ? 'block' : 'none'"
+      [style.cursor]="isDrawing() ? 'crosshair' : 'default'"
+      (mousedown)="onCanvasMouseDown($event)"
+      (mousemove)="onCanvasMouseMove($event)"
+      (mouseup)="onCanvasMouseUp($event)"
+    ></canvas>
+  </div>
+
+  @if (shapes().length > 0) {
+    <div class="shapes-list">
+      <h3>Sections ({{ shapes().length }})</h3>
+      @for (shape of shapes(); track shape.id) {
+        <div
+          class="shape-item"
+          [class.selected]="selectedShapeId() === shape.id"
+        >
+          <span class="shape-color" [style.background]="shape.color"></span>
+          <span class="shape-label">{{ shape.label }}</span>
+          <span class="shape-type">{{ shape.type }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>

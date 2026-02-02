@@ -1,0 +1,22 @@
+@if (auth.isLoading()) {
+  <div class="loading-screen">
+    <div class="spinner"></div>
+  </div>
+} @else if (auth.isAuthenticated()) {
+  <nav class="top-nav">
+    <div class="nav-brand">BluBlock StockTake</div>
+    <div class="nav-links">
+      <a routerLink="/stock-items" routerLinkActive="active">Stock Items</a>
+      <a routerLink="/map-editor" routerLinkActive="active">Map Editor</a>
+    </div>
+    <div class="nav-actions">
+      <span class="user-email">{{ auth.user()?.email }}</span>
+      <button class="logout-btn" (click)="logout()">Sign Out</button>
+    </div>
+  </nav>
+  <main class="main-content">
+    <router-outlet />
+  </main>
+} @else {
+  <router-outlet />
+}

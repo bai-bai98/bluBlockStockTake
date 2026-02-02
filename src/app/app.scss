@@ -1,0 +1,98 @@
+.loading-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e0e0e0;
+  border-top-color: #1a73e8;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  height: 56px;
+  background: white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #1a73e8;
+  margin-right: 2rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+
+  a {
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.15s;
+
+    &:hover {
+      background: #f1f3f4;
+      color: #333;
+    }
+
+    &.active {
+      background: #e8f0fe;
+      color: #1a73e8;
+    }
+  }
+}
+
+.nav-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-email {
+  font-size: 0.825rem;
+  color: #666;
+}
+
+.logout-btn {
+  padding: 0.4rem 0.85rem;
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  color: #555;
+  font-size: 0.825rem;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:hover {
+    background: #f1f3f4;
+    border-color: #ccc;
+  }
+}
+
+.main-content {
+  min-height: calc(100vh - 56px);
+  background: #f0f2f5;
+}
